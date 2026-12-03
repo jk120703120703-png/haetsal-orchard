@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>햇살 과수원</title>
+<link rel="artifact-thumbnail" href="thumb.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a small game a friend made, warm and sunny, not a store page
+   IDEA a fruit-crate label: sun-yellow field, apple red stamp, deep orchard green
+   PICTURE the game's own orchard at golden hour, full bleed, title in its quiet corner
+   COLOUR deep green #14301a, sun yellow #ffc63a, apple red #d6332a, white panels
+   TYPE Jua display + Noto Sans KR text
+   LAYOUT hero screenshot, then a yellow download band, fruit ladder, gallery, controls + how to run side by side; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#fbf7ec,#0f1d11);--ink:light-dark(#14301a,#eef3e6);--soft:light-dark(#4b5e48,#b6c4b0);--panel:light-dark(#ffffff,#172a19);--line:light-dark(#e3dcc6,#2a422c);--sun:#ffc63a;--red:#d6332a;--green:#14301a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:Jua,"Noto Sans KR",sans-serif;font-weight:400;line-height:1.1;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,4vw,40px);margin-bottom:18px}
+.band{padding-block:clamp(32px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{position:relative;min-height:min(82svh,820px);display:grid;align-items:end;color:#fff;background:var(--green);overflow:hidden}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,24,12,0) 30%,rgba(10,24,12,.55) 62%,rgba(10,24,12,.92))}
+.hero .wrap{position:relative;z-index:1;width:100%;padding:0 max(5vw,16px) clamp(28px,5vw,60px)}
+.hero h1{font-size:clamp(56px,10vw,120px);color:var(--sun);text-shadow:0 3px 0 rgba(0,0,0,.25)}
+.lede{font-size:clamp(17px,2vw,20px);max-width:34em;margin:12px 0 26px;color:#f1f5ea}
+.dl{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:56px;padding:0 26px;border-radius:14px;background:var(--red);color:#fff;font:600 19px/1 "Noto Sans KR",sans-serif;text-decoration:none;border:0;box-shadow:0 4px 0 #8f1d17;cursor:pointer}
+.btn:hover{filter:brightness(1.08)}
+.btn:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.btn[aria-disabled=true]{background:#6c776a;box-shadow:0 4px 0 #485046;cursor:default}
+.btn svg{width:22px;height:22px;flex:none}
+.meta{color:#dfe8d8;font-size:15px}
+.meta b{color:#fff;font-weight:600;white-space:nowrap}
+.sunband{background:var(--sun);color:#1d2a10}
+.sunband .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:28px 48px;align-items:center}
+.sunband h2{margin:0}
+.sunband p{margin:8px 0 0}
+.fruits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media(min-width:1100px){.fruits{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.fr{background:rgba(255,255,255,.55);border-radius:14px;padding:12px 8px 10px;text-align:center}
+.fr svg{width:54px;height:54px;margin:0 auto 4px}
+.fr b{display:block;font-family:Jua,sans-serif;font-weight:400;font-size:20px}
+.fr span{font-size:13px;line-height:1.4;color:#3d4a26}
+.gal{position:relative}
+.strip{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:thin}
+.strip figure{flex:0 0 min(78%,820px);margin:0;scroll-snap-align:start}
+.strip img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;background:#0b160c}
+.strip figcaption{font-size:15px;color:var(--soft);margin-top:8px}
+.galhead{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.galhead h2{margin:0}
+.nav{display:flex;gap:10px}
+.nav button{width:48px;height:48px;border-radius:50%;border:2px solid var(--line);background:var(--panel);color:var(--ink);font-size:22px;cursor:pointer}
+.nav button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,3vw,32px)}
+.keys{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:10px 16px;margin:0}
+.keys dt{white-space:nowrap}
+.keys dd{margin:0;color:var(--soft)}
+kbd{display:inline-block;min-width:30px;padding:3px 9px;border-radius:7px;background:var(--bg);border:1px solid var(--line);border-bottom-width:3px;font:600 14px/1.4 "Noto Sans KR",sans-serif;text-align:center;color:var(--ink)}
+ol.steps{list-style:none;counter-reset:s;padding:0;margin:0;display:grid;gap:16px}
+ol.steps li{counter-increment:s;display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px}
+ol.steps li::before{content:counter(s);width:40px;height:40px;border-radius:50%;background:var(--red);color:#fff;font:400 20px/40px Jua,sans-serif;text-align:center}
+ol.steps b{display:block}
+ol.steps span{color:var(--soft)}
+details{margin-top:22px;border-top:1px solid var(--line);padding-top:14px}
+summary{cursor:pointer;font-weight:600;min-height:32px}
+details p{margin:8px 0 0;color:var(--soft)}
+.spec{display:flex;flex-wrap:wrap;gap:8px 26px;color:var(--soft);font-size:15px;border-top:1px solid var(--line);padding-top:22px;margin-top:8px}
+.spec b{color:var(--ink);font-weight:600}
+@media(max-width:900px){.sunband .wrap{grid-template-columns:minmax(0,1fr)}.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.hero{min-height:72svh}.hero>img{object-position:30% 40%}.strip figure{flex-basis:88%}.btn{width:100%;justify-content:center}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <img src="img/hero.jpg" alt="햇살이 비치는 과수원, 빨갛고 노랗게 물든 과일나무들과 뒤의 큰 산">
+  <div class="wrap">
+    <h1>햇살 과수원</h1>
+    <p class="lede">과일을 따고, 나무를 흔들고, 시장에 팔아서 과수원을 다시 살리는 1인칭 과수원 게임입니다.</p>
+    <div class="dl">
+      <a class="btn" id="dlbtn" aria-disabled="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6 10l6 6 6-6M4 20h16"/></svg>
+        <span id="dltext">다운로드 링크 준비 중</span>
+      </a>
+      <div class="meta"><b>Windows 64비트</b> · <b>zip 653MB</b> · 압축 풀면 약 800MB</div>
+    </div>
+  </div>
+</header>
+
+<section class="band sunband">
+  <div class="wrap">
+    <div>
+      <h2>과수원 여섯 곳</h2>
+      <p>사과밭에서 시작해 번 돈으로 새 과수원을 엽니다. 뒤로 갈수록 과일이 비싸집니다.</p>
+    </div>
+    <div class="fruits" id="fruits"></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap gal">
+    <div class="galhead">
+      <h2>게임 화면</h2>
+      <div class="nav"><button type="button" id="prev" aria-label="이전 사진">‹</button><button type="button" id="next" aria-label="다음 사진">›</button></div>
+    </div>
+    <div class="strip" id="strip"></div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap two">
+    <div class="card">
+      <h2>조작법</h2>
+      <dl class="keys">
+        <dt><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd></dt><dd>이동 (<kbd>Shift</kbd> 달리기, <kbd>Space</kbd> 점프)</dd>
+        <dt><kbd>좌클릭</kbd></dt><dd>익은 과일 따기</dd>
+        <dt><kbd>우클릭</kbd></dt><dd>나무 흔들기, 누르고 있으면 계속 흔듦</dd>
+        <dt><kbd>E</kbd></dt><dd>과일 시장에서 바구니 전부 팔기</dd>
+        <dt><kbd>1</kbd>~<kbd>0</kbd> <kbd>-</kbd></dt><dd>도구점에서 기구 사기</dd>
+        <dt><kbd>G</kbd></dt><dd>힘 단련 (초록 칸에서 좌클릭)</dd>
+        <dt><kbd>V</kbd></dt><dd>1인칭 / 3인칭 바꾸기</dd>
+        <dt><kbd>Esc</kbd></dt><dd>메뉴, 설정, 저장하고 나가기</dd>
+      </dl>
+      <details>
+        <summary>처음 하는 사람을 위한 팁</summary>
+        <p>화면 위 나침반이 시장, 도구점, 공방 방향을 알려줍니다. 땅에 오래 떨어진 과일은 썩어서 싸게 팔리고 주문에도 들어가지 않으니 빨리 주워 담으세요. 겨울에는 과일이 자라지 않습니다.</p>
+      </details>
+    </div>
+    <div class="card">
+      <h2>설치와 실행</h2>
+      <ol class="steps">
+        <li><div><b>zip을 받아서 압축을 풉니다</b><span>바탕화면 등 아무 곳이나 괜찮습니다.</span></div></li>
+        <li><div><b>햇살과수원 폴더의 Orchard.exe를 실행합니다</b><span>폴더 안의 다른 파일은 옮기거나 지우지 마세요.</span></div></li>
+        <li><div><b>파란 "Windows의 PC 보호" 창이 뜨면</b><span>추가 정보 → 실행을 누릅니다. 개인이 만든 게임이라 서명이 없어서 뜨는 창입니다.</span></div></li>
+      </ol>
+      <details>
+        <summary>실행이 안 될 때</summary>
+        <p>"VCRUNTIME140.dll이 없습니다" 같은 오류가 나면 Microsoft 공식 사이트에서 Visual C++ 재배포 가능 패키지(x64)를 설치한 뒤 다시 실행하세요. 화면이 끊기면 Esc → 설정에서 그래픽 품질을 낮추면 됩니다.</p>
+      </details>
+    </div>
+  </div>
+  <div class="wrap spec">
+    <span><b>운영체제</b> Windows 10 / 11 64비트</span>
+    <span><b>그래픽</b> 게임용 그래픽카드 권장</span>
+    <span><b>저장</b> 자동 저장, 다음에 이어하기</span>
+  </div>
+</section>
+
+<script>
+{
+  // put the zip's share link here (Google Drive, MYBOX...) and the button turns on
+  const DL = "https://github.com/jk120703120703-png/haetsal-orchard/releases/latest/download/HaetsalOrchard-Windows.zip";
+  const btn = document.getElementById("dlbtn");
+  if (DL) { btn.href = DL; btn.removeAttribute("aria-disabled"); document.getElementById("dltext").textContent = "게임 다운로드"; }
+
+  const fruits = [
+    ["사과", "#c8281f", "$1", "처음부터"],
+    ["배", "#c9a03a", "$3", "$150에 개방"],
+    ["레몬", "#f2c419", "$8", "$900에 개방"],
+    ["석류", "#8e1d24", "$20", "$5,000에 개방"],
+    ["복숭아", "#f4876a", "$50", "$20,000에 개방"],
+    ["체리", "#7a0f1c", "$120", "$70,000에 개방"]
+  ];
+  const fruitSvg = c => `<svg viewBox="0 0 60 60" aria-hidden="true"><ellipse cx="30" cy="54" rx="16" ry="3.5" fill="rgba(0,0,0,.14)"/><circle cx="30" cy="33" r="19" fill="${c}"/><path d="M30 14c0 20-12 30-18 32 10 6 30 6 36-6-8-2-18-12-18-26z" fill="rgba(0,0,0,.16)"/><ellipse cx="23" cy="25" rx="5" ry="7" fill="rgba(255,255,255,.35)" transform="rotate(-25 23 25)"/><path d="M30 15c0-5 2-8 4-10" stroke="#4a3216" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M33 9c6-4 12-2 14 1-5 3-10 3-14-1z" fill="#3f8a2e"/></svg>`;
+  document.getElementById("fruits").innerHTML = fruits.map(f => `<div class="fr">${fruitSvg(f[1])}<b>${f[0]}</b><span>개당 ${f[2]}부터<br>${f[3]}</span></div>`).join("");
+
+  const shots = [
+    ["tree", "익은 사과가 달린 나무. 좌클릭으로 따고 우클릭으로 흔듭니다."],
+    ["market", "과일 시장. 날마다 과일 값이 오르내립니다."],
+    ["autumn", "가을 과수원과 큰 산"],
+    ["workshop", "가공 공방. 과일 5개가 사이다나 잼이 되어 비싸게 팔립니다."],
+    ["night", "밤에는 랜턴을 켜고 반딧불 사이를 다닙니다."],
+    ["winter", "겨울. 잎이 지고 과일이 자라지 않습니다."],
+    ["title", "타이틀 화면"]
+  ];
+  const strip = document.getElementById("strip");
+  strip.innerHTML = shots.map(s => `<figure><img src="img/${s[0]}.jpg" alt="${s[1]}" loading="lazy" width="1280" height="720"><figcaption>${s[1]}</figcaption></figure>`).join("");
+  const go = d => { const w = strip.querySelector("figure").getBoundingClientRect().width + 16; strip.scrollBy({ left: d * w, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); };
+  document.getElementById("prev").addEventListener("click", () => go(-1));
+  document.getElementById("next").addEventListener("click", () => go(1));
+  strip.tabIndex = 0;
+  strip.addEventListener("keydown", e => { if (e.key === "ArrowLeft") { go(-1); e.preventDefault(); } if (e.key === "ArrowRight") { go(1); e.preventDefault(); } });
+}
+</script>
+</body>
+</html>
